@@ -70,7 +70,13 @@ def test_rs10p_is_blocked():
 @pytest.mark.parametrize("call", [
     lambda m: m.enable(),
     lambda m: m.control(0.0, 0.0, 1.0, 0.1),
-    lambda m: m.write_parameter_f32(0x700B, 1.0) if hasattr(m, "write_parameter_f32") else m.control(0, 0, 0, 0),
+    lambda m: m.write_parameter_f32(0x700B, 1.0),
+    lambda m: m.write_parameter_u8(0x7005, 0),
+    lambda m: m.write_run_mode_operation(),
+    lambda m: m.set_active_report(True),
+    lambda m: m._send(0x06, 0xFD, bytes(8)),
+    lambda m: m._send(0x07, 0xFD, bytes(8)),
+    lambda m: m._send(0x16, 0xFD, bytes(8)),
 ])
 def test_rs10p_motor_sends_no_command(fake_can, call):
     bus = _Bus()
@@ -104,3 +110,18 @@ def test_official_armature_and_rs05_rated_torque():
     for name in ("rs00", "rs05", "rs10p"):
         assert MOTOR_PHYSICS[name]["frictionloss"] == MOTOR_PHYSICS[name]["static_friction"] == 0.0
     assert RATED_TORQUE == {"rs02": 6.0, "rs03": 13.0, "rs05": 1.2, "rs00": 3.6, "rs10p": 9.5}
+
+
+def test_rs10p_block_also_applies_to_a_spec_object(fake_can):
+    from robonex_common.motors import MOTOR_SPECS
+    bus = _Bus()
+    motor = Motor(bus, 22, MOTOR_SPECS["rs10p"])
+    with pytest.raises(MotorBlockedError):
+        motor.enable()
+    motor._send(0x00, 0xFD, bytes(8))
+    assert [(m.arbitration_id >> 24) & 0x1F for m in bus.sent] == [0x00]
+
+
+def test_require_not_blocked_refuses_unknown_ids():
+    with pytest.raises(ValueError, match="not a registered motor"):
+        limits.require_not_blocked([14])

@@ -77,6 +77,8 @@ BLOCKED_MOTOR_MODELS = {
 
 class MotorBlockedError(RuntimeError):
     pass
+
+
 RATED_TORQUE = {"rs02": 6.0, "rs03": 13.0, "rs05": 1.2, "rs00": 3.6, "rs10p": 9.5}
 PEAK_TORQUE = {"rs02": 17.0, "rs03": 60.0, "rs05": 5.5, "rs00": 14.0, "rs10p": 42.0}
 NO_LOAD_SPEED = {"rs02": 42.9, "rs03": 20.9, "rs05": 50.3, "rs00": 33.0, "rs10p": 13.1}

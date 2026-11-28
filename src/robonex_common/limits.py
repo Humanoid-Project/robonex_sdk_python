@@ -144,6 +144,10 @@ def require_placeholder_consent(motor_ids, allowed):
 
 
 def require_not_blocked(motor_ids):
+    motor_ids = tuple(motor_ids)
+    for motor_id in motor_ids:
+        if motor_id not in MOTOR_BY_ID:
+            raise ValueError(f"motor ID {motor_id} is not a registered motor")
     blocked = tuple(sorted({motor_id for motor_id in motor_ids if MOTOR_BY_ID[motor_id].motor_model in BLOCKED_MOTOR_MODELS}))
     if blocked:
         reasons = "; ".join(sorted({BLOCKED_MOTOR_MODELS[MOTOR_BY_ID[motor_id].motor_model] for motor_id in blocked}))
