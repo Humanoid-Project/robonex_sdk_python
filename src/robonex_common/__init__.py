@@ -1,4 +1,4 @@
-__version__ = "2.7.0"
+__version__ = "2.8.0"
 
 from .actuators import ACTUATOR_PARAMETERS, CONTROL_GAINS_BY_JOINT, control_gains
 from .buses import BUS_MAP_FILE, DEFAULT_BUS_MAP, GROUPS, BusMapError, bus_map, channel_for_group
@@ -51,6 +51,8 @@ from .limits import (
     ACTION_SCALE_RAD,
     DEFAULT_ACTION_MARGIN_RAD,
     DEFAULT_LIMIT_MARGIN_RAD,
+    BLOCKED_MOTOR_IDS,
+    CAD_LIMIT_MOTOR_IDS,
     PLACEHOLDER_CONSENT_FLAG,
     PLACEHOLDER_LIMIT_MOTOR_IDS,
     RUNNER_ACTION_CLIP,
@@ -62,6 +64,7 @@ from .limits import (
     joint_limit_for,
     limit_status,
     placeholder_motor_ids,
+    require_not_blocked,
     require_placeholder_consent,
     stop_limit_for,
 )
@@ -83,6 +86,7 @@ from .models import (
 from .motors import (
     DEFAULT_VELOCITY_ACCELERATION,
     DEFAULT_VELOCITY_LIMIT_CURRENT,
+    BLOCKED_MOTOR_MODELS,
     MOTOR_CONTROL_KD,
     MOTOR_CONTROL_KP,
     MOTOR_PHYSICS,
@@ -92,6 +96,7 @@ from .motors import (
     VELOCITY_LIMIT,
     PEAK_TORQUE,
     RATED_TORQUE,
+    MotorBlockedError,
     MotorSpec,
 )
 from .paths import (
@@ -238,4 +243,9 @@ __all__ = [
     "read_identity",
     "require_identity",
     "require_placeholder_consent",
+    "BLOCKED_MOTOR_IDS",
+    "BLOCKED_MOTOR_MODELS",
+    "CAD_LIMIT_MOTOR_IDS",
+    "MotorBlockedError",
+    "require_not_blocked",
 ]

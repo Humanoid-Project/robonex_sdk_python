@@ -15,6 +15,35 @@ Bump `pyproject.toml` `version` and `__init__.__version__` in the same commit as
 
 <br>
 
+## 2.8.0 — 2026-11-29
+
+**Arm and neck limits from the CAD, RS10P blocked, official armature, RS05 rated torque (user decisions 2026-11-29).
+Leg values, gains, names and the policy contract are unchanged; source hash changes (re-export, no retrain).**
+
+- Arm and neck command limits are the CAD self-collision-free ranges (robonex-description lead, armrange.md, 0.5 mm
+  contact rule) until the stops are measured on the robot: shoulder roll inward 7.7° (17: −45..+7.7, 22: −7.7..+45),
+  shoulder yaw inward 29.0° (18: −29.0..+45, 23: −45..+29.0), elbow −35..+34.7 (19) / −34.7..+35 (24; elbow down
+  kept at the conservative 35° that holds with the arm swung back 30–35°, not the 76.7° of the hanging arm), neck pitch
+  −18.6..+33.9 (27). The outward sides of roll and yaw, shoulder pitch (16, 21 ±100°), wrist (20, 25 ±45°) and neck yaw
+  (26 ±30°) have no CAD contact over a full turn and keep their placeholders. Left and right are sign mirrors. The
+  elbow-up and neck-up edges are grazing (≈ 1–2° wider than at a 1 mm gap); parent–child mechanical stops, cables and
+  axis signs on the real robot are not checked. No margin is subtracted (the 2.4.0 leg limits used measured stop − 1°;
+  these are first CAD contact at a 0.5 mm point-sampled gap); every one of them stays consent-gated.
+- `limit_status(id)` gives `cad` for 17, 18, 19, 22, 23, 24, 27 (`CAD_LIMIT_MOTOR_IDS`) and `placeholder` for the
+  full-turn joints. Every one of IDs 16–27 is still unmeasured, so `PLACEHOLDER_LIMIT_MOTOR_IDS`,
+  `placeholder_motor_ids` and `require_placeholder_consent` keep gating all of them.
+- RS10P (shoulder roll, IDs 17 / 22) is blocked until its MIT kp/kd decode range is settled (English manual 0–500 /
+  0–5, newer Chinese manuals 0–5000 / 0–100; a wrong range scales the gains 10× / 20×): `BLOCKED_MOTOR_MODELS`,
+  `BLOCKED_MOTOR_IDS`, `MotorBlockedError`. `Motor` refuses to send anything to an RS10P except stop, parameter read and
+  device-ID query; `require_not_blocked(ids)` is the check for tools that build frames themselves.
+- `MOTOR_PHYSICS` adds the official output-side inertia (RobStride RS-series spec 2026-10-09): rs00 0.001 (p3), rs05
+  0.0007 (p27), rs10p 0.00625 kg·m² (p35); friction 0 as for rs02/rs03 (no official value). `ACTUATOR_PARAMETERS`
+  stays leg-only (rs02, rs03), unchanged.
+- `RATED_TORQUE["rs05"]` = 1.2 N·m, the standstill rating (spec p29), like the other models (was 1.6, the rotating
+  rating).
+
+<br>
+
 ## 2.7.0 — 2026-11-28
 
 **Fixes and shared rules from the 2026-11-28 open-items audit (user decisions 2026-11-28). Action values and the

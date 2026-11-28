@@ -35,6 +35,7 @@ ACTUATOR_PARAMETERS = {
         "velocity_limit_sim": VELOCITY_LIMIT[model],
     }
     for model, values in MOTOR_PHYSICS.items()
+    if any(joint.motor_model == model for joint in ACTUATED_JOINTS)
 }
 
 

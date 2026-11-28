@@ -36,17 +36,17 @@ ACTUATED_JOINTS = (
 
 AUXILIARY_JOINTS = (
     JointSpec(16, "l_shoulder_pitch_joint", "left_shoulder_pitch", "rs02", "left_arm", -1.745329, 1.745329),
-    JointSpec(17, "l_shoulder_roll_joint", "left_shoulder_roll", "rs10p", "left_arm", -0.785398, 0.785398),
-    JointSpec(18, "l_shoulder_yaw_joint", "left_shoulder_yaw", "rs00", "left_arm", -0.785398, 0.785398),
-    JointSpec(19, "l_elbow_joint", "left_elbow", "rs00", "left_arm", -0.785398, 0.785398),
+    JointSpec(17, "l_shoulder_roll_joint", "left_shoulder_roll", "rs10p", "left_arm", -0.785398, 0.13439),
+    JointSpec(18, "l_shoulder_yaw_joint", "left_shoulder_yaw", "rs00", "left_arm", -0.506145, 0.785398),
+    JointSpec(19, "l_elbow_joint", "left_elbow", "rs00", "left_arm", -0.610865, 0.605629),
     JointSpec(20, "l_wrist_yaw_joint", "left_wrist_yaw", "rs05", "left_arm", -0.785398, 0.785398),
     JointSpec(21, "r_shoulder_pitch_joint", "right_shoulder_pitch", "rs02", "right_arm", -1.745329, 1.745329),
-    JointSpec(22, "r_shoulder_roll_joint", "right_shoulder_roll", "rs10p", "right_arm", -0.785398, 0.785398),
-    JointSpec(23, "r_shoulder_yaw_joint", "right_shoulder_yaw", "rs00", "right_arm", -0.785398, 0.785398),
-    JointSpec(24, "r_elbow_joint", "right_elbow", "rs00", "right_arm", -0.785398, 0.785398),
+    JointSpec(22, "r_shoulder_roll_joint", "right_shoulder_roll", "rs10p", "right_arm", -0.13439, 0.785398),
+    JointSpec(23, "r_shoulder_yaw_joint", "right_shoulder_yaw", "rs00", "right_arm", -0.785398, 0.506145),
+    JointSpec(24, "r_elbow_joint", "right_elbow", "rs00", "right_arm", -0.605629, 0.610865),
     JointSpec(25, "r_wrist_yaw_joint", "right_wrist_yaw", "rs05", "right_arm", -0.785398, 0.785398),
     JointSpec(26, "neck_yaw_joint", "neck_yaw", "rs05", "head", -0.523599, 0.523599),
-    JointSpec(27, "neck_pitch_joint", "neck_pitch", "rs05", "head", -1.27409, 1.27409),
+    JointSpec(27, "neck_pitch_joint", "neck_pitch", "rs05", "head", -0.324631, 0.591667),
 )
 ALL_MOTORS = ACTUATED_JOINTS + AUXILIARY_JOINTS
 GROUP_ID_RANGES = {

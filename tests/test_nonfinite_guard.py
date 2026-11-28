@@ -10,6 +10,11 @@ from robonex_common.can import Motor
 from robonex_common.motors import MOTOR_SPECS
 from robonex_common.protocol import COMM_PARAMETER_WRITE, clamp, float_to_uint
 
+
+@pytest.fixture(autouse=True)
+def _encode_every_model(monkeypatch):
+    monkeypatch.setattr(can_module, "BLOCKED_MOTOR_MODELS", {})
+
 NONFINITE = [math.nan, math.inf, -math.inf]
 KINDS = [float, np.float64, np.float32, np.array]
 FIELDS = ("pos", "vel", "kp", "kd", "torque")

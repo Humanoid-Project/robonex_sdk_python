@@ -28,6 +28,11 @@ from robonex_common.runtime import OBSERVATION_TERM_SIZES, ActionPipeline, Obser
 ROLL = VER2_EDU.foot_roll
 NAN, INF = float("nan"), float("inf")
 
+@pytest.fixture(autouse=True)
+def _encode_every_model(monkeypatch):
+    monkeypatch.setattr(can_module, "BLOCKED_MOTOR_MODELS", {})
+
+
 
 def _bits(value):
     if isinstance(value, np.ndarray):

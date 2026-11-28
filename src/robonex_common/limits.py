@@ -1,6 +1,7 @@
 import math
 
-from .joints import AUXILIARY_JOINTS, JOINT_BY_ID, JOINT_LIMITS_BY_NAME, MOTOR_LIMITS_BY_ID
+from .joints import AUXILIARY_JOINTS, JOINT_BY_ID, JOINT_LIMITS_BY_NAME, MOTOR_BY_ID, MOTOR_LIMITS_BY_ID
+from .motors import BLOCKED_MOTOR_MODELS, MotorBlockedError
 from .models import action_pose, robot_model
 
 
@@ -108,6 +109,8 @@ def action_limit_reach(margin=DEFAULT_ACTION_MARGIN_RAD, model="ver2"):
 
 
 PLACEHOLDER_LIMIT_MOTOR_IDS = tuple(sorted(joint.motor_id for joint in AUXILIARY_JOINTS))
+CAD_LIMIT_MOTOR_IDS = (17, 18, 19, 22, 23, 24, 27)
+BLOCKED_MOTOR_IDS = tuple(sorted(joint.motor_id for joint in AUXILIARY_JOINTS if joint.motor_model in BLOCKED_MOTOR_MODELS))
 PLACEHOLDER_CONSENT_FLAG = "--allow-placeholder-limits"
 
 
@@ -116,6 +119,8 @@ class PlaceholderLimitError(ValueError):
 
 
 def limit_status(motor_id):
+    if motor_id in CAD_LIMIT_MOTOR_IDS:
+        return "cad"
     if motor_id in PLACEHOLDER_LIMIT_MOTOR_IDS:
         return "placeholder"
     if motor_id in JOINT_BY_ID:
@@ -124,7 +129,7 @@ def limit_status(motor_id):
 
 
 def placeholder_motor_ids(motor_ids):
-    return tuple(sorted({motor_id for motor_id in motor_ids if limit_status(motor_id) == "placeholder"}))
+    return tuple(sorted({motor_id for motor_id in motor_ids if limit_status(motor_id) != "measured"}))
 
 
 def require_placeholder_consent(motor_ids, allowed):
@@ -136,3 +141,10 @@ def require_placeholder_consent(motor_ids, allowed):
             f"pass {PLACEHOLDER_CONSENT_FLAG} to move them inside those limits"
         )
     return found
+
+
+def require_not_blocked(motor_ids):
+    blocked = tuple(sorted({motor_id for motor_id in motor_ids if MOTOR_BY_ID[motor_id].motor_model in BLOCKED_MOTOR_MODELS}))
+    if blocked:
+        reasons = "; ".join(sorted({BLOCKED_MOTOR_MODELS[MOTOR_BY_ID[motor_id].motor_model] for motor_id in blocked}))
+        raise MotorBlockedError(f"motor IDs {', '.join(map(str, blocked))} are blocked: {reasons}")

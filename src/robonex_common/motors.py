@@ -51,8 +51,33 @@ MOTOR_PHYSICS = {
         "static_friction": 0.0,
         "viscous_friction": 0.0,
     },
+    "rs00": {
+        "armature": 0.001,
+        "frictionloss": 0.0,
+        "static_friction": 0.0,
+        "viscous_friction": 0.0,
+    },
+    "rs05": {
+        "armature": 0.0007,
+        "frictionloss": 0.0,
+        "static_friction": 0.0,
+        "viscous_friction": 0.0,
+    },
+    "rs10p": {
+        "armature": 0.00625,
+        "frictionloss": 0.0,
+        "static_friction": 0.0,
+        "viscous_friction": 0.0,
+    },
 }
-RATED_TORQUE = {"rs02": 6.0, "rs03": 13.0, "rs05": 1.6, "rs00": 3.6, "rs10p": 9.5}
+BLOCKED_MOTOR_MODELS = {
+    "rs10p": "RS10P MIT kp/kd decode range is unresolved (English manual 0-500 / 0-5, newer Chinese manuals 0-5000 / 0-100)",
+}
+
+
+class MotorBlockedError(RuntimeError):
+    pass
+RATED_TORQUE = {"rs02": 6.0, "rs03": 13.0, "rs05": 1.2, "rs00": 3.6, "rs10p": 9.5}
 PEAK_TORQUE = {"rs02": 17.0, "rs03": 60.0, "rs05": 5.5, "rs00": 14.0, "rs10p": 42.0}
 NO_LOAD_SPEED = {"rs02": 42.9, "rs03": 20.9, "rs05": 50.3, "rs00": 33.0, "rs10p": 13.1}
 VELOCITY_LIMIT_DERATE = 0.9

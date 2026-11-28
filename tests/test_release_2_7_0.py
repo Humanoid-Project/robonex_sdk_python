@@ -219,10 +219,11 @@ def test_identity_defaults_match_the_callers():
 def test_limit_status_and_placeholders():
     assert limits.PLACEHOLDER_LIMIT_MOTOR_IDS == tuple(range(16, 28))
     assert {limits.limit_status(i) for i in JOINT_BY_ID} == {"measured"}
-    assert {limits.limit_status(j.motor_id) for j in AUXILIARY_JOINTS} == {"placeholder"}
+    assert {limits.limit_status(j.motor_id) for j in AUXILIARY_JOINTS} == {"placeholder", "cad"}
     assert set(JOINT_BY_ID) | set(limits.PLACEHOLDER_LIMIT_MOTOR_IDS) == set(MOTOR_BY_ID)
-    for motor_id in (16, 21, 27):
+    for motor_id in (16, 21):
         assert limits.limit_status(motor_id) == "placeholder"
+    assert limits.limit_status(27) == "cad"
     with pytest.raises(ValueError):
         limits.limit_status(14)
 

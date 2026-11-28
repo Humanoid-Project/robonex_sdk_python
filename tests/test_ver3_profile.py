@@ -91,7 +91,7 @@ def _v3_payload():
 
 
 def test_version():
-    assert __version__ == "2.7.0"
+    assert __version__ == "2.8.0"
 
 
 def test_ver3_names_match_the_description_constants():

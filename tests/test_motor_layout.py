@@ -101,11 +101,14 @@ def test_placeholder_gains_and_limits():
     for role in ("shoulder_pitch", "shoulder_roll", "shoulder_yaw", "elbow"):
         assert JOINT_CONTROL_GAINS[role] == (40.0, 2.0)
     assert MOTOR_LIMITS_BY_ID[26] == pytest.approx((-0.523599, 0.523599))
-    assert MOTOR_LIMITS_BY_ID[27] == pytest.approx((-1.27409, 1.27409))
+    assert MOTOR_LIMITS_BY_ID[27] == pytest.approx((-0.324631, 0.591667))
     for motor_id in (16, 21):
         assert MOTOR_LIMITS_BY_ID[motor_id] == pytest.approx((-1.745329, 1.745329))
-    for motor_id in (17, 18, 19, 20, 22, 23, 24, 25):
+    for motor_id in (20, 25):
         assert MOTOR_LIMITS_BY_ID[motor_id] == pytest.approx((-0.785398, 0.785398))
+    assert MOTOR_LIMITS_BY_ID[17] == pytest.approx((-0.785398, 0.13439))
+    assert MOTOR_LIMITS_BY_ID[18] == pytest.approx((-0.506145, 0.785398))
+    assert MOTOR_LIMITS_BY_ID[19] == pytest.approx((-0.610865, 0.605629))
 
 
 def test_arms_are_mirror_symmetric():
@@ -114,12 +117,14 @@ def test_arms_are_mirror_symmetric():
         assert r_joint.model_name == "r" + l_joint.model_name[1:]
         assert r_joint.hardware_name == "right" + l_joint.hardware_name[4:]
         assert r_joint.motor_model == l_joint.motor_model
-        assert MOTOR_LIMITS_BY_ID[right] == MOTOR_LIMITS_BY_ID[left]
+        lower, upper = MOTOR_LIMITS_BY_ID[left]
+        assert MOTOR_LIMITS_BY_ID[right] == (-upper, -lower)
         assert CONTROL_GAINS_BY_JOINT[r_joint.model_name] == CONTROL_GAINS_BY_JOINT[l_joint.model_name]
 
 
 def test_actuator_parameters_stay_leg_only():
-    assert set(ACTUATOR_PARAMETERS) == set(MOTOR_PHYSICS) == {"rs02", "rs03"}
+    assert set(ACTUATOR_PARAMETERS) == {"rs02", "rs03"}
+    assert set(MOTOR_PHYSICS) == {"rs02", "rs03", "rs00", "rs05", "rs10p"}
     sim_joints = set()
     for params in ACTUATOR_PARAMETERS.values():
         assert set(params["stiffness"]) == set(params["damping"])

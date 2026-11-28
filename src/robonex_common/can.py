@@ -2,9 +2,10 @@ import math
 import struct
 import time
 
-from .motors import MOTOR_SPECS
+from .motors import BLOCKED_MOTOR_MODELS, MOTOR_SPECS, MotorBlockedError
 from .protocol import (
     COMM_ACTIVE_REPORT,
+    COMM_DEVICE_ID,
     COMM_ENABLE,
     COMM_FEEDBACK,
     COMM_OPERATION,
@@ -53,6 +54,9 @@ class Motor:
         self.last_feedback_time = 0.0
 
     def _send(self, comm_type, data16, data):
+        blocked = BLOCKED_MOTOR_MODELS.get(self.spec.name.lower())
+        if blocked and comm_type not in (COMM_DEVICE_ID, COMM_PARAMETER_READ, COMM_STOP):
+            raise MotorBlockedError(f"motor ID {self.motor_id} ({self.spec.name}) is blocked: {blocked}")
         if python_can is None:
             raise RuntimeError("python-can is required; install robonex-common[can]")
         self.bus.send(
