@@ -18,6 +18,9 @@ git clone https://github.com/Humanoid-Project/robonex_sdk_python.git
 cd robonex_sdk_python
 pip3 install -e ".[can]"
 ```
+In an Isaac Sim / Isaac Lab environment install without the `can` extra (`pip3 install -e .`): python-can upgrades
+`packaging`, which breaks the isaacsim-core and isaaclab pins.
+
 To build the IMU module from a local C++ SDK checkout instead of GitHub:
 ```bash
 ROBONEX_SDK_SOURCE_DIR=~/robonex_sdk pip3 install -e ".[can]"

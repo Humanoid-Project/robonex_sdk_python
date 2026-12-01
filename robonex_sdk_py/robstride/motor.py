@@ -55,7 +55,7 @@ class Motor:
 
     def _send(self, comm_type, data16, data):
         if python_can is None:
-            raise RuntimeError("python-can is required; install robonex-common[can]")
+            raise RuntimeError("python-can is required; install robonex-sdk-python[can]")
         self.bus.send(
             python_can.Message(
                 arbitration_id=build_arbitration_id(comm_type, data16, self.motor_id),

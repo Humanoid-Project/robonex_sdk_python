@@ -17,6 +17,16 @@ Bump `pyproject.toml` `version` and `__init__.__version__` in the same commit as
 
 <br>
 
+## 3.2.1 — 2026-12-01
+
+**Text fixes only, no behaviour change.**
+
+- `Motor` without python-can now says `install robonex-sdk-python[can]` (it still named robonex-common).
+- README: install without the `can` extra in Isaac Sim / Isaac Lab environments; python-can upgrades `packaging` and
+  breaks the isaacsim-core / isaaclab pins (seen in the laptop isaacsim env, robonex_rl_lab lead, 2026-12-01).
+
+<br>
+
 ## 3.2.0 — 2026-12-01
 
 **Motor armature (rotor inertia reflected at the output) joins the motor specs (user, 2026-12-01: values that are not
