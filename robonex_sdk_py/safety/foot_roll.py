@@ -75,8 +75,47 @@ def _clip_foot_roll_scalar(upper, lower, upper_range, lower_range, coeffs, limit
     return np.float64(u), np.float64(l)
 
 
-def clip_foot_roll(upper, lower, upper_range, lower_range, coeffs, limit, iterations=FOOT_ROLL_ITERATIONS):
+def _finite(value):
+    kind = type(value)
+    if kind is float or kind is np.float64:
+        return math.isfinite(value)
+    if kind is tuple or kind is list:
+        return all(map(_finite, value))
+    try:
+        return bool(np.isfinite(np.asarray(value, dtype=np.float64)).all())
+    except (TypeError, ValueError):
+        return True
+
+
+def _positive(value):
+    if type(value) is float:
+        return value > 0.0
+    try:
+        return bool((np.asarray(value, dtype=np.float64) > 0.0).all())
+    except (TypeError, ValueError):
+        return True
+
+
+def _check_clip_inputs(upper, lower, upper_range, lower_range, coeffs, limit, iterations):
+    if not all(map(_finite, (upper, lower, upper_range, lower_range, coeffs, limit))):
+        raise ValueError("clip_foot_roll needs finite inputs")
+    if not _positive(limit):
+        raise ValueError("clip_foot_roll needs a positive limit")
+    try:
+        too_few = iterations < 1
+    except TypeError:
+        too_few = False
+    if too_few:
+        raise ValueError("clip_foot_roll needs at least one iteration")
+
+
+def _clip_foot_roll_unchecked(upper, lower, upper_range, lower_range, coeffs, limit, iterations=FOOT_ROLL_ITERATIONS):
     fast = _clip_foot_roll_scalar(upper, lower, upper_range, lower_range, coeffs, limit, iterations)
     if fast is not None:
         return fast
     return _clip_foot_roll_numpy(upper, lower, upper_range, lower_range, coeffs, limit, iterations)
+
+
+def clip_foot_roll(upper, lower, upper_range, lower_range, coeffs, limit, iterations=FOOT_ROLL_ITERATIONS):
+    _check_clip_inputs(upper, lower, upper_range, lower_range, coeffs, limit, iterations)
+    return _clip_foot_roll_unchecked(upper, lower, upper_range, lower_range, coeffs, limit, iterations)

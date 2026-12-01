@@ -50,3 +50,19 @@ def test_bus_map_errors_name_the_path(tmp_path, monkeypatch, content):
 
 def test_bus_map_error_is_a_value_error():
     assert issubclass(buses.BusMapError, ValueError)
+
+
+def test_bus_map_returns_a_copy(tmp_path, monkeypatch):
+    from robonex_sdk_py.robot.joints import JOINT_BY_ID
+
+    monkeypatch.setenv(buses.BUS_MAP_ENV, str(tmp_path / "missing.json"))
+    buses.bus_map.cache_clear()
+    try:
+        mapping = buses.bus_map()
+        mapping["left_leg"] = "can9"
+        assert buses.bus_map()["left_leg"] == "can0"
+        assert buses.channel_for_group("left_leg") == "can0"
+        assert JOINT_BY_ID[1].channel == "can0"
+        assert buses.bus_map() is not buses.bus_map()
+    finally:
+        buses.bus_map.cache_clear()

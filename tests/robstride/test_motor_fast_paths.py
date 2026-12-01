@@ -135,7 +135,7 @@ def test_hub_routes_only_feedback_addressed_to_the_host():
         before = {motor.motor_id: motor.last_feedback_time for motor in motors}
         routed = hub.route(message, now=float(index + 1))
         wanted = hub.motors.get(data16 & 0xFF) if extended and comm_type == COMM_FEEDBACK and destination == HOST_ID else None
-        assert routed is wanted
+        assert routed is (wanted if len(data) >= 8 else None)
         for motor in motors:
             updated = motor is wanted and len(data) >= 8
             assert motor.last_feedback_time == (float(index + 1) if updated else before[motor.motor_id])

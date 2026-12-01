@@ -14,6 +14,8 @@ from robonex_sdk_py.robstride.protocol import (
     COMM_STOP,
     HOST_ID,
     MECHANICAL_POSITION_INDEX,
+    MOTOR_ID_MAX,
+    MOTOR_ID_MIN,
     RUN_MODE_INDEX,
     RUN_MODE_OPERATION,
     build_arbitration_id,
@@ -41,9 +43,12 @@ def drain(bus):
 
 class Motor:
     def __init__(self, bus, motor_id, spec, host_id=HOST_ID):
+        spec = MOTOR_SPECS[spec] if isinstance(spec, str) else spec
+        if not MOTOR_ID_MIN <= motor_id <= MOTOR_ID_MAX:
+            raise ValueError(f"motor ID {motor_id} is outside {MOTOR_ID_MIN}..{MOTOR_ID_MAX}")
         self.bus = bus
         self.motor_id = motor_id
-        self.spec = MOTOR_SPECS[spec] if isinstance(spec, str) else spec
+        self.spec = spec
         self.host_id = host_id
         self.last_position = None
         self.last_velocity = 0.0
@@ -122,9 +127,7 @@ class Motor:
         self.write_parameter_u8(index, value)
 
     def set_active_report(self, enable):
-        data = bytearray(8)
-        data[0] = 1 if enable else 0
-        self._send(COMM_ACTIVE_REPORT, self.host_id, data)
+        self._send(COMM_ACTIVE_REPORT, self.host_id, bytes((1, 2, 3, 4, 5, 6, 1 if enable else 0, 0)))
 
     def read_parameter(self, index, fmt="<f", timeout=0.2):
         data = bytearray(8)
@@ -205,7 +208,12 @@ class Motor:
             comm_type, data16, destination = parse_arbitration_id(msg.arbitration_id)
             if comm_type != COMM_FEEDBACK or destination != self.host_id or (data16 & 0xFF) != self.motor_id:
                 continue
-            return self.ingest_feedback(bytes(msg.data), data16=data16)
+            feedback = self.ingest_feedback(bytes(msg.data), data16=data16)
+            if feedback is None:
+                if timeout <= 0.0:
+                    return None
+                continue
+            return feedback
         return None
 
 
@@ -223,8 +231,10 @@ class FeedbackHub:
             return None
         data16 = (arbitration_id >> 8) & 0xFFFF
         motor = self.motors.get(data16 & 0xFF)
-        if motor is not None:
-            motor.ingest_feedback(bytes(msg.data), data16=data16, now=time.monotonic() if now is None else now)
+        if motor is None:
+            return None
+        if motor.ingest_feedback(bytes(msg.data), data16=data16, now=time.monotonic() if now is None else now) is None:
+            return None
         return motor
 
     def pump(self, max_frames=512):

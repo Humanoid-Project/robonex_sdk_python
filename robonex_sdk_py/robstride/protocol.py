@@ -1,3 +1,5 @@
+import warnings
+
 HOST_ID = 0xFD
 DEFAULT_INTERFACE = "socketcan"
 
@@ -27,6 +29,8 @@ COMM_SAVE = 0x16
 COMM_ACTIVE_REPORT = 0x18
 
 DEVICE_ID_DESTINATION = 0xFE
+MOTOR_ID_MIN = 1
+MOTOR_ID_MAX = 0xFE
 ZERO_STATUS_INDEX = 0x7029
 VBUS_INDEX = 0x701C
 
@@ -75,7 +79,7 @@ def parse_arbitration_id(arbitration_id):
     )
 
 
-FAULT_BIT_NAMES = {
+FAULT_STATUS_BIT_NAMES = {
     0: "Overtemperature (>135C RS02/RS05, >145C RS00/RS03/RS10P)",
     1: "Driver chip fault",
     2: "Undervoltage (<12V)",
@@ -90,11 +94,37 @@ FAULT_BIT_NAMES = {
 }
 
 
+FAULT_BIT_NAMES = FAULT_STATUS_BIT_NAMES
+
+FEEDBACK_FAULT_BIT_NAMES = {
+    0: "Undervoltage",
+    1: "Three-phase overcurrent",
+    2: "Overtemperature",
+    3: "Magnetic encoder fault",
+    4: "Stall overload",
+    5: "Encoder not calibrated",
+}
+
+
 OVERTEMP_FAULT_C = {"rs00": 145, "rs02": 135, "rs03": 145, "rs05": 135, "rs10p": 145}
 
 
-def decode_fault_bits(value, motor_model=None):
-    names = dict(FAULT_BIT_NAMES)
+def decode_fault_status_bits(value, motor_model=None):
+    names = dict(FAULT_STATUS_BIT_NAMES)
     if motor_model is not None:
         names[0] = f"Overtemperature (>{OVERTEMP_FAULT_C[motor_model]}C)"
     return [name for bit, name in names.items() if value & (1 << bit)]
+
+
+def decode_feedback_fault_bits(value):
+    return [name for bit, name in FEEDBACK_FAULT_BIT_NAMES.items() if value & (1 << bit)]
+
+
+def decode_fault_bits(value, motor_model=None):
+    warnings.warn(
+        "decode_fault_bits is deprecated; use decode_fault_status_bits, or decode_feedback_fault_bits for the "
+        "feedback fault field",
+        DeprecationWarning,
+        stacklevel=2,
+    )
+    return decode_fault_status_bits(value, motor_model)

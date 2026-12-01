@@ -25,7 +25,7 @@ class BusMapError(ValueError):
 
 
 @lru_cache(maxsize=None)
-def bus_map():
+def _load_bus_map():
     mapping = dict(DEFAULT_BUS_MAP)
     path = bus_map_path()
     if path.is_file():
@@ -44,6 +44,13 @@ def bus_map():
                 raise BusMapError(f"{path}: channel for {group} must be a non-empty string")
             mapping[group] = channel
     return mapping
+
+
+def bus_map():
+    return dict(_load_bus_map())
+
+
+bus_map.cache_clear = _load_bus_map.cache_clear
 
 
 def channel_for_group(group, mapping=None):

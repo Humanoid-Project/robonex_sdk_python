@@ -7,7 +7,13 @@ import numpy as np
 import pytest
 
 from robonex_sdk_py.robot.robots import get_robot
-from robonex_sdk_py.safety.foot_roll import _clip_foot_roll_numpy, _clip_foot_roll_scalar, clip_foot_roll, foot_roll
+from robonex_sdk_py.safety.foot_roll import (
+    _clip_foot_roll_numpy,
+    _clip_foot_roll_scalar,
+    _clip_foot_roll_unchecked,
+    clip_foot_roll,
+    foot_roll,
+)
 from robonex_sdk_py.safety.limits import joint_limit_for
 
 NAN, INF = float("nan"), float("inf")
@@ -35,7 +41,7 @@ def _outcome(function, *args):
 
 
 def _roll_matches(*args):
-    return _outcome(clip_foot_roll, *args) == _outcome(_clip_foot_roll_numpy, *(args if len(args) == 7 else (*args, 8)))
+    return _outcome(_clip_foot_roll_unchecked, *args) == _outcome(_clip_foot_roll_numpy, *(args if len(args) == 7 else (*args, 8)))
 
 
 ROLL = get_robot().foot_roll
@@ -153,3 +159,30 @@ def test_foot_roll_fast_path_is_bit_identical_for_any_coefficients():
             lower = zeros[index // 6 % 2]
         args = (upper, lower, upper_range, lower_range, coeffs, limit, int(rng.integers(0, 12)))
         assert _roll_matches(*args), args
+
+
+def test_clip_rejects_non_finite_input_and_bad_limit_or_iterations():
+    upper_range, lower_range = (-0.269253, 0.862665), (-0.862665, 0.513599)
+    good = (0.45, 0.45, upper_range, lower_range, ROLL.coeffs, ROLL.limit)
+    for index, bad in ((0, NAN), (1, INF), (0, -INF), (0, np.float64(NAN)), (0, np.array([0.1, NAN])),
+                       (2, (NAN, 0.8)), (3, [-0.8, INF]), (4, (*ROLL.coeffs[:5], NAN)), (5, NAN), (5, INF)):
+        args = list(good)
+        args[index] = bad
+        with pytest.raises(ValueError):
+            clip_foot_roll(*args)
+    for limit in (0.0, -0.0, -0.1, np.float64(-1.0)):
+        with pytest.raises(ValueError):
+            clip_foot_roll(*good[:5], limit)
+    for iterations in (0, -1):
+        with pytest.raises(ValueError):
+            clip_foot_roll(*good, iterations)
+    upper, lower = clip_foot_roll(*good, 1)
+    assert math.isfinite(upper) and math.isfinite(lower)
+    upper, lower = clip_foot_roll(np.array([0.45, 0.1]), np.array([0.45, 0.1]), upper_range, lower_range,
+                                  ROLL.coeffs, ROLL.limit)
+    assert upper.shape == (2,) and np.all(np.isfinite(upper)) and np.all(np.isfinite(lower))
+
+
+def test_clip_far_outside_the_ranges_lands_inside_the_limit():
+    upper, lower = clip_foot_roll(5.0, 5.0, (-0.646244, 0.496145), (-0.583412, 0.462984), ROLL.coeffs, ROLL.limit)
+    assert abs(foot_roll(upper, lower, ROLL.coeffs)) <= ROLL.limit

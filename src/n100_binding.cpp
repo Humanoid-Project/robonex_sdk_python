@@ -12,6 +12,7 @@
 #include <pybind11/pybind11.h>
 
 #include <chrono>
+#include <cmath>
 #include <sstream>
 #include <string>
 
@@ -23,9 +24,13 @@ namespace n100 = robonex::sensors::n100;
 
 namespace {
 
+constexpr double kMaxWaitSeconds = 365.0 * 24.0 * 3600.0;
+
 std::chrono::milliseconds toMillis(double seconds) {
+  if (std::isnan(seconds)) throw py::value_error("timeout must not be NaN");
   if (seconds < 0.0) seconds = 0.0;
-  return std::chrono::milliseconds(static_cast<std::int64_t>(seconds * 1000.0));
+  if (seconds > kMaxWaitSeconds) seconds = kMaxWaitSeconds;
+  return std::chrono::milliseconds(static_cast<std::int64_t>(std::ceil(seconds * 1000.0)));
 }
 
 std::string vec3Repr(const n100::Vec3& v) {

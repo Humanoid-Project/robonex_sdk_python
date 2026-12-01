@@ -36,4 +36,26 @@ def test_exceeds_stop_limit_edges():
     assert exceeds_stop_limit(lower, 4) and exceeds_stop_limit(upper, 4)
     assert not exceeds_stop_limit(math.nextafter(upper, 0.0), 4)
     assert exceeds_stop_limit(upper - 0.005, 4, 0.01)
-    assert not exceeds_stop_limit(float("nan"), 4)
+    assert exceeds_stop_limit(float("nan"), 4)
+
+
+@pytest.mark.parametrize("position", [float("nan"), float("inf"), float("-inf")])
+def test_non_finite_position_counts_as_exceeded(position):
+    from robonex_sdk_py.safety.limits import exceeds_joint_limit
+
+    for motor_id in range(1, 13):
+        assert exceeds_joint_limit(position, motor_id)
+        assert exceeds_stop_limit(position, motor_id)
+
+
+@pytest.mark.parametrize("margin", [float("nan"), float("inf"), float("-inf")])
+def test_non_finite_margin_is_rejected(margin):
+    from robonex_sdk_py.safety.limits import exceeds_joint_limit
+
+    for call in (joint_limit_for, stop_limit_for):
+        with pytest.raises(ValueError):
+            call(3, margin)
+    with pytest.raises(ValueError):
+        exceeds_joint_limit(99.0, 3, margin)
+    with pytest.raises(ValueError):
+        exceeds_stop_limit(99.0, 3, margin)
