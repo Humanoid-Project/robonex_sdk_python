@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "robonex-sdk-python"
-version = "3.1.0"
+version = "3.2.0"
 description = "RoboNex robot SDK for Python: RobStride CAN, N100 IMU, robot wiring and safety rails"
 readme = "README.md"
 requires-python = ">=3.10"

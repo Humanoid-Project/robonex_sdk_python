@@ -1,4 +1,4 @@
-__version__ = "3.1.0"
+__version__ = "3.2.0"
 
 from robonex_sdk_py.robot.buses import BUS_MAP_FILE, DEFAULT_BUS_MAP, GROUPS, BusMapError, bus_map, channel_for_group
 from robonex_sdk_py.robot.joints import (
@@ -30,6 +30,7 @@ from robonex_sdk_py.robstride.protocol import (
     uint_to_float,
 )
 from robonex_sdk_py.robstride.specs import (
+    ARMATURE,
     DEFAULT_VELOCITY_ACCELERATION,
     DEFAULT_VELOCITY_LIMIT_CURRENT,
     MOTOR_SPECS,
@@ -51,6 +52,7 @@ from robonex_sdk_py.sensors.imu import DEFAULT_IMU_BAUDRATE, DEFAULT_IMU_PORT, E
 from robonex_sdk_py.ver3.robot import VER3
 
 __all__ = [
+    "ARMATURE",
     "ACTUATED_JOINTS",
     "ALL_MOTORS",
     "AUXILIARY_JOINTS",
