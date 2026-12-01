@@ -17,6 +17,23 @@ Bump `pyproject.toml` `version` and `__init__.__version__` in the same commit as
 
 <br>
 
+## 3.1.0 — 2026-12-01
+
+**The N100 IMU module joins the Python SDK (user, 2026-12-01): `robonex_sdk_py.sensors.n100` wraps the C++ SDK
+`robonex_sdk` 3.1.0 N100 driver, compiled during the install (scikit-build-core, pybind11). It replaces the two identical
+`n100_binding.cpp` copies built by robonex-deploy and robstride-motor-test; its API and results equal theirs (names,
+600 CRC values, 300 quaternion/gravity cases, defaults, sample and stats fields compared).**
+
+- `robonex_sdk_py.sensors.n100`: `ImuDriver`, `DriverConfig`, `ImuSample`, `DriverStats`, `Vec3`, `Quat`, `Euler`,
+  `crc8`, `crc16`, `to_euler`, `projected_gravity`.
+- The build fetches `robonex_sdk` `v3.1.0` from GitHub; `ROBONEX_SDK_SOURCE_DIR` points it at a local checkout instead.
+  A C++17 compiler and git are needed to install.
+- `robonex_sdk_py.sensors.n100_config`: the N100 output-rate tool from imu-n100-test `scripts/n100_config.py`,
+  unchanged (`python3 -m robonex_sdk_py.sensors.n100_config`); imu-n100-test is deleted by the user.
+- `tests/sensors/test_n100.py`, `tests/sensors/test_n100_config.py`.
+
+<br>
+
 ## 3.0.0 — 2026-12-01
 
 **Python SDK for the Ver.3 robot, hardware and safety only — the same scope and values as the C++ SDK `robonex_sdk`

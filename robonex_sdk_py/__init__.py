@@ -1,4 +1,4 @@
-__version__ = "3.0.0"
+__version__ = "3.1.0"
 
 from robonex_sdk_py.robot.buses import BUS_MAP_FILE, DEFAULT_BUS_MAP, GROUPS, BusMapError, bus_map, channel_for_group
 from robonex_sdk_py.robot.joints import (

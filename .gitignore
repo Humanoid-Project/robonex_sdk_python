@@ -5,3 +5,4 @@ __pycache__/
 # Build and packaging
 *.egg-info/
 build/
+*.so

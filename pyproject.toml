@@ -1,11 +1,11 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
-build-backend = "setuptools.build_meta"
+requires = ["scikit-build-core>=0.10", "pybind11>=2.10"]
+build-backend = "scikit_build_core.build"
 
 [project]
 name = "robonex-sdk-python"
-version = "3.0.0"
-description = "RoboNex robot SDK for Python: RobStride CAN, robot wiring and safety rails"
+version = "3.1.0"
+description = "RoboNex robot SDK for Python: RobStride CAN, N100 IMU, robot wiring and safety rails"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{name = "Humanoid-Project"}]
@@ -19,12 +19,11 @@ test = ["pytest>=7.0"]
 [project.urls]
 Repository = "https://github.com/Humanoid-Project/robonex_sdk_python"
 
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["robonex_sdk_py*"]
-
-[tool.setuptools.package-data]
-robonex_sdk_py = ["py.typed"]
+[tool.scikit-build]
+minimum-version = "0.10"
+wheel.packages = ["robonex_sdk_py"]
+build-dir = "build/{wheel_tag}"
+build.verbose = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

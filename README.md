@@ -6,15 +6,21 @@ Python interface for the RoboNex robot SDK
 - Python >= 3.10
 - numpy >= 1.21
 - python-can >= 4.0 (extra `can`)
+- A C++17 compiler and git: the N100 IMU module is compiled from the C++ SDK
+  [robonex_sdk](https://github.com/Humanoid-Project/robonex_sdk) `v3.1.0` during the install
 
 ### Installing from source
 Execute the following commands in the terminal:
 ```bash
 cd ~
-sudo apt install python3-pip
+sudo apt install python3-pip build-essential git
 git clone https://github.com/Humanoid-Project/robonex_sdk_python.git
 cd robonex_sdk_python
 pip3 install -e ".[can]"
+```
+To build the IMU module from a local C++ SDK checkout instead of GitHub:
+```bash
+ROBONEX_SDK_SOURCE_DIR=~/robonex_sdk pip3 install -e ".[can]"
 ```
 
 # Usage
@@ -34,6 +40,22 @@ from robonex_sdk_py.safety.limits import joint_limit_for, stop_limit_for
 
 print(joint_limit_for(4))
 print(stop_limit_for(4))
+```
+## IMU
+```python
+from robonex_sdk_py.sensors import n100
+
+config = n100.DriverConfig()
+with n100.ImuDriver(config) as driver:
+    sample = driver.wait_for_sample(1.0)
+    print(sample.projected_gravity)
+```
+
+## IMU configuration
+Read or change the N100 output rates over its serial port (run it in an interactive terminal):
+```bash
+python3 -m robonex_sdk_py.sensors.n100_config --verify 3
+python3 -m robonex_sdk_py.sensors.n100_config --rate 40 400 --rate 41 200 --save
 ```
 
 ## Test
