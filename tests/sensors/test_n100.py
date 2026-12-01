@@ -52,3 +52,11 @@ def test_driver_reports_a_missing_port():
     with pytest.raises(RuntimeError):
         driver.start()
     assert not driver.is_running
+
+
+def test_sample_exposes_the_raw_frame_timing_read_only():
+    sample = n100.ImuSample()
+    assert (sample.raw_device_timestamp_us, sample.raw_host_timestamp_ns, sample.raw_frames) == (0, 0, 0)
+    for name in ("raw_device_timestamp_us", "raw_host_timestamp_ns", "raw_frames"):
+        with pytest.raises(AttributeError):
+            setattr(sample, name, 1)

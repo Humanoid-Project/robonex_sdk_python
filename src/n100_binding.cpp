@@ -134,6 +134,9 @@ PYBIND11_MODULE(n100, m) {
       .def_readonly("device_timestamp_us", &n100::ImuSample::device_timestamp_us)
       .def_readonly("host_timestamp_ns", &n100::ImuSample::host_timestamp_ns)
       .def_readonly("seq", &n100::ImuSample::seq)
+      .def_readonly("raw_device_timestamp_us", &n100::ImuSample::raw_device_timestamp_us)
+      .def_readonly("raw_host_timestamp_ns", &n100::ImuSample::raw_host_timestamp_ns)
+      .def_readonly("raw_frames", &n100::ImuSample::raw_frames)
       .def_readonly("has_imu_frame", &n100::ImuSample::has_imu_frame)
       .def("__repr__", [](const n100::ImuSample& s) {
         std::ostringstream out;
