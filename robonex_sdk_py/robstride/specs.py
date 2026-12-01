@@ -26,8 +26,6 @@ RATED_TORQUE = {"rs02": 6.0, "rs03": 13.0, "rs05": 1.2, "rs00": 3.6, "rs10p": 9.
 PEAK_TORQUE = {"rs02": 17.0, "rs03": 60.0, "rs05": 5.5, "rs00": 14.0, "rs10p": 42.0}
 NO_LOAD_SPEED = {"rs02": 42.9, "rs03": 20.9, "rs05": 50.3, "rs00": 33.0, "rs10p": 13.1}
 VELOCITY_LIMIT_DERATE = 0.9
-VELOCITY_LIMIT = {
-    model: round(speed * VELOCITY_LIMIT_DERATE, 2) for model, speed in NO_LOAD_SPEED.items()
-}
+VELOCITY_LIMIT = {"rs02": 38.61, "rs03": 18.81, "rs05": 45.27, "rs00": 29.7, "rs10p": 11.79}
 DEFAULT_VELOCITY_LIMIT_CURRENT = {"rs02": 4.0, "rs03": 8.0}
 DEFAULT_VELOCITY_ACCELERATION = {"rs02": 20.0, "rs03": 10.0}

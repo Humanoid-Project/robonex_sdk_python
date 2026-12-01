@@ -6,7 +6,9 @@ import sys
 import termios
 import time
 
-DEFAULT_PORT = "/dev/ttyUSB0"
+from robonex_sdk_py.sensors.imu import DEFAULT_IMU_BAUDRATE, DEFAULT_IMU_PORT
+
+DEFAULT_PORT = DEFAULT_IMU_PORT
 BAUDS = {115200: termios.B115200, 230400: termios.B230400, 460800: termios.B460800, 921600: termios.B921600}
 MAX_RATE_HZ = {0x40: 400, 0x41: 200}
 FRAME_HEAD = 0xFC
@@ -16,7 +18,7 @@ FRAME_TAIL = 0xFD
 def parse_args():
     p = argparse.ArgumentParser(description="Read or change the N100 output-rate settings over its serial port.")
     p.add_argument("--port", default=DEFAULT_PORT)
-    p.add_argument("--baud", type=int, choices=sorted(BAUDS), default=921600)
+    p.add_argument("--baud", type=int, choices=sorted(BAUDS), default=DEFAULT_IMU_BAUDRATE)
     p.add_argument("--rate", nargs=2, action="append", default=[], metavar=("MSG", "HZ"),
                    help="Set a message output rate; MSG is hex: --rate 40 400 --rate 41 200 "
                         "(40 IMU max 400 Hz, 41 AHRS max 200 Hz)")

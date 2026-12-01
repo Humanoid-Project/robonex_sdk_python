@@ -84,23 +84,7 @@ class Motor:
         raw_vel = float_to_uint(vel, spec.v_min, spec.v_max, 16)
         raw_kp = float_to_uint(kp, 0.0, spec.kp_max, 16)
         raw_kd = float_to_uint(kd, 0.0, spec.kd_max, 16)
-        try:
-            data = _PACK_U16X4(raw_pos, raw_vel, raw_kp, raw_kd)
-        except struct.error:
-            data = None
-        if data is None:
-            data = bytes(
-                [
-                    (raw_pos >> 8) & 0xFF,
-                    raw_pos & 0xFF,
-                    (raw_vel >> 8) & 0xFF,
-                    raw_vel & 0xFF,
-                    (raw_kp >> 8) & 0xFF,
-                    raw_kp & 0xFF,
-                    (raw_kd >> 8) & 0xFF,
-                    raw_kd & 0xFF,
-                ]
-            )
+        data = _PACK_U16X4(raw_pos, raw_vel, raw_kp, raw_kd)
         self._send(COMM_OPERATION, data16, data)
 
     def write_parameter_u8(self, index, value):

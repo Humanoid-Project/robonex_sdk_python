@@ -145,9 +145,9 @@ def test_hub_routes_only_feedback_addressed_to_the_host():
 
 
 @pytest.mark.skipif(can_module.python_can is None, reason="python-can is not installed")
-def test_control_fallback_raises_without_a_chained_struct_error(monkeypatch):
+def test_control_rejects_a_non_integer_raw_value_without_chaining(monkeypatch):
     monkeypatch.setattr(can_module, "float_to_uint", lambda *args: 1.5)
-    with pytest.raises(TypeError) as caught:
+    with pytest.raises(struct.error) as caught:
         Motor(_Bus(), 1, "rs02").control(0.0, 0.0, 1.0, 1.0)
     assert caught.value.__context__ is None
 
