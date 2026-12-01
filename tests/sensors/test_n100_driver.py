@@ -103,3 +103,18 @@ def test_sub_millisecond_timeout_rounds_up(pty_driver):
     start = time.monotonic()
     assert driver.wait_for_sample(0.0005) is None
     assert time.monotonic() - start >= 0.0009
+
+
+def test_config_property_cannot_change_the_running_configuration(pty_driver):
+    driver, state = pty_driver
+    driver.stop()
+    driver.config.read_timeout_ms = -1
+    assert driver.config.read_timeout_ms == 20
+    driver.start()
+    stopper = threading.Thread(target=driver.stop)
+    stopper.start()
+    stopper.join(1.0)
+    hung = stopper.is_alive()
+    os.write(state["master"], _ahrs(1))
+    stopper.join(2.0)
+    assert not hung

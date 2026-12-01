@@ -256,7 +256,7 @@ PYBIND11_MODULE(n100, m) {
                     "Bias of the raw IMU frame gyro, i.e. of sample.angular_velocity_raw.")
       .def("last_error", &n100::ImuDriver::lastError,
            "Reason the reader thread aborted, empty string otherwise.")
-      .def_property_readonly("config", &n100::ImuDriver::config)
+      .def_property_readonly("config", [](const n100::ImuDriver& d) { return d.config(); })
       // `with n100.ImuDriver(cfg) as driver:` guarantees the port is released
       // even when the control loop raises.
       .def("__enter__",
