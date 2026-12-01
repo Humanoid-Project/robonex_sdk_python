@@ -17,6 +17,30 @@ Bump `pyproject.toml` `version` and `__init__.__version__` in the same commit as
 
 <br>
 
+## 3.3.0 — 2026-12-01
+
+**Same fixes as robonex_sdk 3.3.0 (independent review, 18 findings), the N100 raw-frame timing, and clean-up from the
+performance survey. No value changes. The IMU module builds from robonex_sdk `v3.3.0`, pinned by commit.**
+
+Behaviour changes, all toward refusing bad input:
+- `exceeds_joint_limit` / `exceeds_stop_limit`: a NaN position counts as exceeded; a non-finite margin raises.
+- `Motor.set_active_report` sends `01 02 03 04 05 06 F_CMD 00` (manual, type 24). Not yet confirmed on a motor.
+- `Motor` raises `ValueError` for a motor ID outside 1–254.
+- `FeedbackHub.route` returns `None` for a rejected (short) frame; `poll_feedback` keeps waiting past it.
+- `clip_foot_roll` raises `ValueError` for non-finite inputs, `limit <= 0` or `iterations < 1`.
+- `bus_map()` returns a copy.
+- `sensors.n100`: `latest()` returns `None` once the reader stopped; `DriverConfig(read_timeout_ms < 1)` raises;
+  `wait_for_sample` rejects NaN, clamps `inf`, rounds sub-millisecond waits up.
+
+Added:
+- `sensors.n100.ImuSample.raw_device_timestamp_us`, `raw_host_timestamp_ns`, `raw_frames`.
+- `decode_feedback_fault_bits`, `FEEDBACK_FAULT_BIT_NAMES`, `decode_fault_status_bits`, `FAULT_STATUS_BIT_NAMES`;
+  `decode_fault_bits` warns (`DeprecationWarning`).
+
+Faster start-up: `import robonex_sdk_py` loads submodules on first use (`import robonex_sdk_py.robstride.protocol` 91 ms → 0.3 ms). `Motor.control` lost an unreachable fallback, the numpy foot-roll path uses `minimum`/`maximum` (3.5× faster for 0-d input, bit-identical), `VELOCITY_LIMIT` is a literal table equal to the C++ one, and `n100_config` takes its port and baud rate from `sensors.imu`.
+
+<br>
+
 ## 3.2.1 — 2026-12-01
 
 **Text fixes only, no behaviour change.**

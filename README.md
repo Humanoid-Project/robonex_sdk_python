@@ -7,7 +7,17 @@ Python interface for the RoboNex robot SDK
 - numpy >= 1.21
 - python-can >= 4.0 (extra `can`)
 - A C++17 compiler and git: the N100 IMU module is compiled from the C++ SDK
-  [robonex_sdk](https://github.com/Humanoid-Project/robonex_sdk) `v3.2.0` during the install
+  [robonex_sdk](https://github.com/Humanoid-Project/robonex_sdk) `v3.3.0` during the install
+
+### Installing without cloning
+```bash
+sudo apt install python3-pip build-essential git
+pip3 install "robonex-sdk-python[can] @ git+https://github.com/Humanoid-Project/robonex_sdk_python.git@v3.3.0"
+```
+In an Isaac Sim / Isaac Lab environment install without the `can` extra:
+```bash
+pip3 install "robonex-sdk-python @ git+https://github.com/Humanoid-Project/robonex_sdk_python.git@v3.3.0"
+```
 
 ### Installing from source
 Execute the following commands in the terminal:
