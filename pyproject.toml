@@ -3,26 +3,28 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "robonex-common"
-version = "2.8.0"
-description = "Shared RoboNex robot, motor, CAN, and policy contracts"
+name = "robonex-sdk-python"
+version = "3.0.0"
+description = "RoboNex robot SDK for Python: RobStride CAN, robot wiring and safety rails"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{name = "Humanoid-Project"}]
 
+dependencies = ["numpy>=1.21"]
+
 [project.optional-dependencies]
 can = ["python-can>=4.0"]
-policy = ["numpy>=1.21"]
 test = ["pytest>=7.0"]
 
 [project.urls]
-Repository = "https://github.com/Humanoid-Project/robonex-common"
+Repository = "https://github.com/Humanoid-Project/robonex_sdk_python"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["robonex_sdk_py*"]
 
 [tool.setuptools.package-data]
-robonex_common = ["py.typed"]
+robonex_sdk_py = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

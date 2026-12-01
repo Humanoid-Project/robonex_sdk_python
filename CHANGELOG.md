@@ -4,14 +4,41 @@
 
 | Change | Bump |
 | --- | --- |
-| Bug fix, no behavior change | Patch |
+| New robot generation (Ver.3 → Ver.4) | Major |
 | New constant or function | Minor |
-| Changed physical value — joint limits, motor specs, gains, `POLICY_JOINT_ORDER` | Minor |
-| Renamed or removed public name | Major |
+| Changed physical value — joint limits, motor specs, gains, policy joint order | Minor |
+| Removed or renamed public name, after one minor release that warns (`DeprecationWarning`) | Minor |
+| Bug fix, no behavior change | Patch |
 
-A physical value breaks no API but changes how the real robot moves, so it is never a patch.
+The major version is the robot generation, and each major holds only that generation: 3.x serves Ver.3 alone. An older robot uses the last release of its own major (Ver.2: `v2.8.0`); old models and their data are kept in robonex-description, not in the SDK. A physical value breaks no API
+but changes how the real robot moves, so it is never a patch.
 
 Bump `pyproject.toml` `version` and `__init__.__version__` in the same commit as the tag.
+
+<br>
+
+## 3.0.0 — 2026-12-01
+
+**Python SDK for the Ver.3 robot, hardware and safety only — the same scope and values as the C++ SDK `robonex_sdk`
+3.0.0. robonex-common 2.8.0 (`f21da50`) becomes `robonex_sdk_python` (import `robonex_sdk_py`), laid out after
+unitree_sdk2_python. Ver.2 stays on the 2.x tags (`v2.8.0`, package `robonex-common`), kept in this repository. Every
+hardware value equals 2.8.0. The source hash changes.**
+
+- Distribution `robonex-sdk-python`, import `robonex_sdk_py`; numpy is a dependency, python-can the extra `can`.
+- Modules: `robstride.protocol`, `robstride.motor` (`Motor`, `FeedbackHub`, `drain`), `robstride.specs`, `robot.joints`
+  (motor table by ID: hardware name, motor model, group, command limits), `robot.buses`, `robot.robot` (`Robot`,
+  `FootRollClip`, `validate_robot`), `robot.robots` (`ROBOTS`, `get_robot`), `ver3.robot` (`VER3`: motor IDs, measured
+  leg stop limits, foot-roll clip by motor ID), `safety.limits` (`joint_limit_for`, `stop_limit_for`, `exceeds_*`; by
+  motor ID, `robot="ver3"`), `safety.foot_roll`, `sensors.imu`.
+- Removed (user, 2026-12-01; the 3.0.0 snapshot with these parts is parked in `~/humanoid_project/tmp/
+  robonex_sdk_python_training` until robonex_rl_lab, robonex-deploy, robonex-description and robstride-motor-test take
+  them over): training settings (model joint names, `POLICY_JOINT_ORDER`, default and lean25 pose, action
+  normalization / scales / clips, joint gains, `MOTOR_PHYSICS`, `ACTUATOR_PARAMETERS`, passive joints, hold pose,
+  `RobotModel`, `robot_model`, `action_pose`), the policy manifest and runtime (`policy.contract`, `policy.runtime`; to
+  deploy), repository helpers (`utils.paths`); Ver.2; the robot identity file; the RS10P block (the RS10P kp/kd range is
+  still unverified, the spec keeps kp 0–500 / kd 0–5); the placeholder-limit consent gate (no arm policy is deployed
+  before the arm and neck limits are measured; the limit values stay); the project bootstrap `setup/`.
+- Consumers pin `robonex-sdk-python @ git+https://github.com/Humanoid-Project/robonex_sdk_python.git@v3.0.0`.
 
 <br>
 
