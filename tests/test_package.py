@@ -39,3 +39,8 @@ def test_pyproject_version_matches_the_package():
 def test_new_names_are_exported():
     for name in ("stop_limit_for", "exceeds_stop_limit", "joint_limit_for", "get_robot", "VER3"):
         assert name in robonex_sdk_py.__all__ and hasattr(robonex_sdk_py, name)
+
+
+def test_sdk_3_4_names_are_exported():
+    for name in ("CAN_BITRATE", "SPINNING_RATED_TORQUE", "MOTOR_BY_HARDWARE_NAME", "HARDWARE_NAME_ALIASES"):
+        assert name in robonex_sdk_py.__all__ and hasattr(robonex_sdk_py, name)

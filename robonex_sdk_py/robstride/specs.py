@@ -23,6 +23,7 @@ MOTOR_SPECS = {
 }
 ARMATURE = {"rs02": 0.0042, "rs03": 0.02, "rs05": 0.0007, "rs00": 0.001, "rs10p": 0.00625}
 RATED_TORQUE = {"rs02": 6.0, "rs03": 13.0, "rs05": 1.2, "rs00": 3.6, "rs10p": 9.5}
+SPINNING_RATED_TORQUE = {"rs02": 6.0, "rs03": 20.0}
 PEAK_TORQUE = {"rs02": 17.0, "rs03": 60.0, "rs05": 5.5, "rs00": 14.0, "rs10p": 42.0}
 NO_LOAD_SPEED = {"rs02": 42.9, "rs03": 20.9, "rs05": 50.3, "rs00": 33.0, "rs10p": 13.1}
 VELOCITY_LIMIT_DERATE = 0.9

@@ -66,3 +66,8 @@ def test_bus_map_returns_a_copy(tmp_path, monkeypatch):
         assert buses.bus_map() is not buses.bus_map()
     finally:
         buses.bus_map.cache_clear()
+
+
+def test_can_bitrate_is_one_megabit():
+    assert buses.CAN_BITRATE == 1000000
+    assert isinstance(buses.CAN_BITRATE, int)

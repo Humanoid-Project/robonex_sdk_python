@@ -37,3 +37,11 @@ def test_armature_is_the_robstride_specification():
     from robonex_sdk_py.robstride.specs import ARMATURE, MOTOR_SPECS
     assert ARMATURE == {"rs02": 0.0042, "rs03": 0.02, "rs05": 0.0007, "rs00": 0.001, "rs10p": 0.00625}
     assert set(ARMATURE) == set(MOTOR_SPECS)
+
+
+def test_spinning_rated_torque_covers_only_the_documented_leg_motors():
+    from robonex_sdk_py.robstride.specs import PEAK_TORQUE, RATED_TORQUE, SPINNING_RATED_TORQUE
+
+    assert SPINNING_RATED_TORQUE == {"rs02": 6.0, "rs03": 20.0}
+    for model, torque in SPINNING_RATED_TORQUE.items():
+        assert RATED_TORQUE[model] <= torque < PEAK_TORQUE[model]

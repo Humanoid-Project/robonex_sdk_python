@@ -36,12 +36,12 @@ AUXILIARY_JOINTS = (
     JointSpec(17, "left_shoulder_roll", "rs10p", "left_arm", -0.785398, 0.13439),
     JointSpec(18, "left_shoulder_yaw", "rs00", "left_arm", -0.506145, 0.785398),
     JointSpec(19, "left_elbow", "rs00", "left_arm", -0.610865, 0.605629),
-    JointSpec(20, "left_wrist_yaw", "rs05", "left_arm", -0.785398, 0.785398),
+    JointSpec(20, "left_wrist_roll", "rs05", "left_arm", -0.785398, 0.785398),
     JointSpec(21, "right_shoulder_pitch", "rs02", "right_arm", -1.745329, 1.745329),
     JointSpec(22, "right_shoulder_roll", "rs10p", "right_arm", -0.13439, 0.785398),
     JointSpec(23, "right_shoulder_yaw", "rs00", "right_arm", -0.785398, 0.506145),
     JointSpec(24, "right_elbow", "rs00", "right_arm", -0.605629, 0.610865),
-    JointSpec(25, "right_wrist_yaw", "rs05", "right_arm", -0.785398, 0.785398),
+    JointSpec(25, "right_wrist_roll", "rs05", "right_arm", -0.785398, 0.785398),
     JointSpec(26, "neck_yaw", "rs05", "head", -0.523599, 0.523599),
     JointSpec(27, "neck_pitch", "rs05", "head", -0.324631, 0.591667),
 )
@@ -59,6 +59,9 @@ JOINT_BY_ID = {joint.motor_id: joint for joint in ACTUATED_JOINTS}
 MOTOR_BY_ID = {joint.motor_id: joint for joint in ALL_MOTORS}
 MOTOR_LIMITS_BY_ID = {joint.motor_id: (joint.lower, joint.upper) for joint in ALL_MOTORS}
 JOINT_BY_HARDWARE_NAME = {joint.hardware_name: joint for joint in ACTUATED_JOINTS}
+HARDWARE_NAME_ALIASES = {"left_wrist_yaw": "left_wrist_roll", "right_wrist_yaw": "right_wrist_roll"}
+MOTOR_BY_HARDWARE_NAME = {joint.hardware_name: joint for joint in ALL_MOTORS}
+MOTOR_BY_HARDWARE_NAME.update({alias: MOTOR_BY_HARDWARE_NAME[name] for alias, name in HARDWARE_NAME_ALIASES.items()})
 
 
 def motor_ids_by_channel(motors=ACTUATED_JOINTS, mapping=None):

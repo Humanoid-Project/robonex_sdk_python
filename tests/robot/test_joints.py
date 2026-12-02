@@ -24,9 +24,9 @@ MOTOR_TABLE = {
     11: ("right_ankle_upper", "rs02", "right_leg"), 12: ("right_ankle_lower", "rs02", "right_leg"),
     16: ("left_shoulder_pitch", "rs02", "left_arm"), 17: ("left_shoulder_roll", "rs10p", "left_arm"),
     18: ("left_shoulder_yaw", "rs00", "left_arm"), 19: ("left_elbow", "rs00", "left_arm"),
-    20: ("left_wrist_yaw", "rs05", "left_arm"), 21: ("right_shoulder_pitch", "rs02", "right_arm"),
+    20: ("left_wrist_roll", "rs05", "left_arm"), 21: ("right_shoulder_pitch", "rs02", "right_arm"),
     22: ("right_shoulder_roll", "rs10p", "right_arm"), 23: ("right_shoulder_yaw", "rs00", "right_arm"),
-    24: ("right_elbow", "rs00", "right_arm"), 25: ("right_wrist_yaw", "rs05", "right_arm"),
+    24: ("right_elbow", "rs00", "right_arm"), 25: ("right_wrist_roll", "rs05", "right_arm"),
     26: ("neck_yaw", "rs05", "head"), 27: ("neck_pitch", "rs05", "head"),
 }
 
@@ -89,3 +89,16 @@ def test_right_side_mirrors_the_left(left, right):
     assert (b.lower, b.upper) == pytest.approx((-a.upper, -a.lower))
     if left in STOP_DEG:
         assert VER3.stop_limits[right] == pytest.approx((-VER3.stop_limits[left][1], -VER3.stop_limits[left][0]))
+
+
+def test_wrist_hardware_name_follows_the_robot_model_and_old_name_still_resolves():
+    from robonex_sdk_py.robot.joints import HARDWARE_NAME_ALIASES, JOINT_BY_HARDWARE_NAME, MOTOR_BY_HARDWARE_NAME
+
+    assert MOTOR_BY_ID[20].hardware_name == "left_wrist_roll"
+    assert MOTOR_BY_ID[25].hardware_name == "right_wrist_roll"
+    assert HARDWARE_NAME_ALIASES == {"left_wrist_yaw": "left_wrist_roll", "right_wrist_yaw": "right_wrist_roll"}
+    assert MOTOR_BY_HARDWARE_NAME["left_wrist_yaw"] is MOTOR_BY_HARDWARE_NAME["left_wrist_roll"] is MOTOR_BY_ID[20]
+    assert MOTOR_BY_HARDWARE_NAME["right_wrist_yaw"] is MOTOR_BY_HARDWARE_NAME["right_wrist_roll"] is MOTOR_BY_ID[25]
+    assert all(MOTOR_BY_HARDWARE_NAME[joint.hardware_name] is joint for joint in ALL_MOTORS)
+    assert len(MOTOR_BY_HARDWARE_NAME) == len(ALL_MOTORS) + len(HARDWARE_NAME_ALIASES)
+    assert set(JOINT_BY_HARDWARE_NAME) == {joint.hardware_name for joint in JOINT_BY_ID.values()}

@@ -4,6 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 
 BUS_MAP_ENV = "ROBONEX_BUS_MAP"
+CAN_BITRATE = 1000000
 BUS_MAP_FILE = Path.home() / ".config" / "robonex" / "bus_map.json"
 GROUPS = ("left_leg", "right_leg", "left_arm", "right_arm", "head")
 DEFAULT_BUS_MAP = {
