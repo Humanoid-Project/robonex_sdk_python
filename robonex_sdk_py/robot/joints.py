@@ -42,8 +42,8 @@ AUXILIARY_JOINTS = (
     JointSpec(23, "right_shoulder_yaw", "rs00", "right_arm", -1.466077, 1.535890),
     JointSpec(24, "right_elbow", "rs00", "right_arm", -0.663225, 1.850049),
     JointSpec(25, "right_wrist_roll", "rs05", "right_arm", -3.141593, 3.141593),
-    JointSpec(26, "neck_yaw", "rs05", "head", -0.523599, 0.523599),
-    JointSpec(27, "neck_pitch", "rs05", "head", -0.324631, 0.591667),
+    JointSpec(26, "neck_yaw", "rs05", "head", -1.570796, 1.570796),
+    JointSpec(27, "neck_pitch", "rs05", "head", -0.261799, 0.680678),
 )
 ALL_MOTORS = ACTUATED_JOINTS + AUXILIARY_JOINTS
 GROUP_ID_RANGES = {
