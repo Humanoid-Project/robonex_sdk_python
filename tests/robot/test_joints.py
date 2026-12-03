@@ -43,8 +43,9 @@ COMMAND_DEG = {
 }
 
 
-CAD_DEG = {17: (-45.0, 7.7), 22: (-7.7, 45.0), 18: (-29.0, 45.0), 23: (-45.0, 29.0), 19: (-35.0, 34.7),
-           24: (-34.7, 35.0), 27: (-18.6, 33.9)}
+ARM_DEG = {16: (-85.0, 175.0), 17: (-88.0, 3.0), 18: (-88.0, 84.0), 19: (-106.0, 38.0), 20: (-180.0, 180.0),
+           21: (-175.0, 85.0), 22: (-3.0, 88.0), 23: (-84.0, 88.0), 24: (-38.0, 106.0), 25: (-180.0, 180.0)}
+CAD_DEG = {27: (-18.6, 33.9)}
 
 
 def test_motor_table():
@@ -69,11 +70,11 @@ def test_command_limits_are_the_measured_stops_minus_margin():
         assert (math.degrees(joint.lower), math.degrees(joint.upper)) == pytest.approx((lower, upper), abs=1e-4)
 
 
-def test_arm_and_neck_limits_are_the_cad_and_provisional_values():
-    for motor_id, (lower, upper) in CAD_DEG.items():
+def test_arm_limits_are_the_bench_values_and_neck_limits_the_cad_and_provisional_values():
+    for motor_id, (lower, upper) in {**ARM_DEG, **CAD_DEG}.items():
         joint = MOTOR_BY_ID[motor_id]
         assert (math.degrees(joint.lower), math.degrees(joint.upper)) == pytest.approx((lower, upper), abs=6e-5)
-    for motor_id, half in ((16, 100.0), (21, 100.0), (20, 45.0), (25, 45.0), (26, 30.0)):
+    for motor_id, half in ((26, 30.0),):
         joint = MOTOR_BY_ID[motor_id]
         assert (joint.lower, joint.upper) == pytest.approx((-math.radians(half), math.radians(half)), abs=1e-6)
     for joint in AUXILIARY_JOINTS:
