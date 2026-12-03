@@ -17,6 +17,16 @@ Bump `pyproject.toml` `version` and `__init__.__version__` in the same commit as
 
 <br>
 
+## 3.5.0 — 2026-12-03
+
+**RS10P (IDs 17 / 22, shoulder roll) MIT gain ranges: kp 0–500 → 0–5000, kd 0–5 → 0–100. The IMU module builds from robonex_sdk `v3.5.0`, pinned by commit.**
+
+`MOTOR_SPECS["rs10p"]` encoded kp and kd over the RS02 ranges, so the motor applied about 10× the commanded kp. Bench decode on ID 22
+(2026-12-03, arm attached): applied kp / commanded kp 9.22 and 9.79 in two step runs; kd sweep 22–25× the commanded kd,
+which rules out 0–5 and fits 0–100 (the newer RobStride manual). Other motor models are unchanged.
+
+<br>
+
 ## 3.4.0 — 2026-12-03
 
 **Same values as robonex_sdk 3.4.0: arm and neck joint limits from the 2026-12-03 bench scans (user decisions), the

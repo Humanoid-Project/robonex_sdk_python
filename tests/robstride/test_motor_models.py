@@ -45,3 +45,15 @@ def test_spinning_rated_torque_covers_only_the_documented_leg_motors():
     assert SPINNING_RATED_TORQUE == {"rs02": 6.0, "rs03": 20.0}
     for model, torque in SPINNING_RATED_TORQUE.items():
         assert RATED_TORQUE[model] <= torque < PEAK_TORQUE[model]
+
+
+def test_gain_ranges_per_motor_model():
+    from robonex_sdk_py.robstride.specs import MOTOR_SPECS
+
+    assert {name: (spec.kp_max, spec.kd_max) for name, spec in MOTOR_SPECS.items()} == {
+        "rs00": (500.0, 5.0),
+        "rs02": (500.0, 5.0),
+        "rs03": (5000.0, 100.0),
+        "rs05": (500.0, 5.0),
+        "rs10p": (5000.0, 100.0),
+    }
