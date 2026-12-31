@@ -17,6 +17,28 @@ Bump `pyproject.toml` `version` and `__init__.__version__` in the same commit as
 
 <br>
 
+## 3.6.0 — 2027-01-01
+
+**Ankle joint limits widened to the measured range (user decision). Other limits, motor specs and gains are unchanged. The IMU module builds from robonex_sdk `v3.6.0`, pinned by commit.**
+
+Degrees, each motor's own sign:
+
+| ID | Joint | 3.5.0 command | 3.6.0 command | 3.5.0 stop | 3.6.0 stop |
+| --- | --- | --- | --- | --- | --- |
+| 5 | left_ankle_upper | −37.6 … +29.0 | **−39.5** … +29.0 | −38.6 … +31.2 | **−40.5** … +31.2 |
+| 6 | left_ankle_lower | −34.0 … +27.1 | **−41.3 … +32.1** | −36.2 … +28.1 | **−42.3 … +33.1** |
+| 11 | right_ankle_upper | −29.0 … +37.6 | −29.0 … **+39.5** | −31.2 … +38.6 | −31.2 … **+40.5** |
+| 12 | right_ankle_lower | −27.1 … +34.0 | **−32.1 … +41.3** | −28.1 … +36.2 | **−33.1 … +42.3** |
+
+- Command = furthest measured end of the tighter foot − 1°, mirrored (hand scans 2026-11-17 and 2026-12-30); stop = command + 1°. The
+  upper-motor toe-up side keeps 29.0 / 31.2: walking reached 30.7 there, further than the hand scans.
+- The ends of the two ankle motors depend on each other, so the box corners are not all reachable. The 12° coupled foot-roll clip is
+  unchanged and stays mandatory.
+- Provisional until both feet are scanned again with paired angles.
+- Changes the policy contract: policies exported for 3.5.0 need 3.5.0.
+
+<br>
+
 ## 3.5.0 — 2026-12-03
 
 **RS10P (IDs 17 / 22, shoulder roll) MIT gain ranges: kp 0–500 → 0–5000, kd 0–5 → 0–100. The IMU module builds from robonex_sdk `v3.5.0`, pinned by commit.**

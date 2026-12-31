@@ -22,14 +22,14 @@ ACTUATED_JOINTS = (
     JointSpec(2, "left_hip_pitch", "rs03", "left_leg", -1.53938, 1.968731),
     JointSpec(3, "left_hip_roll", "rs03", "left_leg", -2.513274, 0.225147),
     JointSpec(4, "left_knee_pitch", "rs03", "left_leg", -1.092576, 0.0),
-    JointSpec(5, "left_ankle_upper", "rs02", "left_leg", -0.656244, 0.506145),
-    JointSpec(6, "left_ankle_lower", "rs02", "left_leg", -0.593412, 0.472984),
+    JointSpec(5, "left_ankle_upper", "rs02", "left_leg", -0.689405, 0.506145),
+    JointSpec(6, "left_ankle_lower", "rs02", "left_leg", -0.720821, 0.560251),
     JointSpec(7, "right_hip_yaw", "rs02", "right_leg", -0.759218, 0.799361),
     JointSpec(8, "right_hip_pitch", "rs03", "right_leg", -1.968731, 1.53938),
     JointSpec(9, "right_hip_roll", "rs03", "right_leg", -0.225147, 2.513274),
     JointSpec(10, "right_knee_pitch", "rs03", "right_leg", 0.0, 1.092576),
-    JointSpec(11, "right_ankle_upper", "rs02", "right_leg", -0.506145, 0.656244),
-    JointSpec(12, "right_ankle_lower", "rs02", "right_leg", -0.472984, 0.593412),
+    JointSpec(11, "right_ankle_upper", "rs02", "right_leg", -0.506145, 0.689405),
+    JointSpec(12, "right_ankle_lower", "rs02", "right_leg", -0.560251, 0.720821),
 )
 AUXILIARY_JOINTS = (
     JointSpec(16, "left_shoulder_pitch", "rs02", "left_arm", -1.483530, 3.054326),
